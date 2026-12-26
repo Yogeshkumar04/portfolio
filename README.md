@@ -8,7 +8,7 @@ A modern, high-performance portfolio showcasing research, projects, and technica
 
 ## 🧠 About Me
 
-I am a **Digital Forensics Researcher** and **Junior Research Fellow at NIT Raipur**, working on:
+I am a **Software Engineer** and **Senior Research Fellow at NIT Raipur**, working on:
 
 - Storage & file system forensics (NTFS, disk analysis)
 - Evidence integrity & forensic soundness

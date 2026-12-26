@@ -2,33 +2,104 @@ import { SkillGroup } from "@/types";
 
 export const skills: SkillGroup[] = [
   {
-    category: "Digital Forensics & Systems Security",
-    items: [
+    "category": "Programming Languages",
+    "items": [
+      "Java",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "Kotlin",
+      "C"
+    ]
+  },
+  {
+    "category": "Backend & API Development",
+    "items": [
+      "NestJS",
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "FastAPI",
+      "REST APIs",
+      "RBAC",
+      "Sessions",
+      "JWT"
+    ]
+  },
+  {
+    "category": "Frontend & Applications",
+    "items": [
+      "React",
+      "Next.js (App Router)",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "PyQt5",
+      "Android SDK",
+      "Jetpack Compose",
+      "JavaFX"
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      "MongoDB / Mongoose",
+      "SQLite / FTS5",
+      "MySQL",
+      "Firebase / Firestore",
+      "SQLAlchemy",
+      "Schema Design",
+      "Indexing"
+    ]
+  },
+  {
+    "category": "Digital Forensics & Systems",
+    "items": [
       "Disk Imaging",
+      "MBR / GPT",
       "NTFS Internals",
-      "File System Analysis",
+      "File Recovery",
       "Hashing",
+      "Evidence Integrity",
       "Chain of Custody",
-    ],
+      "Windows Internals",
+      "scikit-learn"
+    ]
   },
   {
-    category: "Programming Languages",
-    items: ["Python", "Java", "Kotlin", "C", "SQL"],
+    "category": "Tools & Engineering Practices",
+    "items": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Linux",
+      "Postman",
+      "Vitest",
+      "Integration Testing",
+      "Vercel CI/CD"
+    ]
   },
   {
-    category: "Operating Systems & Storage",
-    items: ["Windows Internals", "File Systems", "Low-Level Data Structures"],
+    "category": "Computer Science Foundations",
+    "items": [
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Networks",
+      "System Design Basics"
+    ]
   },
   {
-    category: "IoT & Embedded Systems",
-    items: ["ESP8266", "LoRa/LoRaWAN", "Sensors", "Secure Communication"],
-  },
-  {
-    category: "Frameworks",
-    items: ["Flask", "FastAPI", "Android SDK", "Jetpack Compose", "JavaFX"],
-  },
-  {
-    category: "Databases & Tools",
-    items: ["MongoDB", "Firebase", "MySQL", "SQLite", "Git", "Postman"],
-  },
+    "category": "IoT & Embedded Systems",
+    "items": [
+      "ESP32 / ESP8266",
+      "LoRaWAN",
+      "NFC",
+      "Sensors",
+      "OpenCV",
+      "ESC/POS"
+    ]
+  }
 ];

@@ -147,20 +147,20 @@ import { motion } from "motion/react";
 import { profile } from "@/data/profile";
 
 const quickFacts = [
-  "Digital Forensics Researcher",
-  "Junior Research Fellow at NIT Raipur",
-  "Best Paper Award recipient",
-  "Interested in PhD and research opportunities",
+  "Backend & Full-Stack Software Engineer",
+  profile.currentRole,
+  "2 Best Paper Awards",
+  "3+ years of engineering experience",
 ];
 
 const highlights = [
   {
     title: "Research Focus",
-    text: "Digital forensics, systems security, storage analysis, and evidence integrity.",
+    text: "Backend services, full-stack applications, digital forensics, and filesystem analysis.",
   },
   {
     title: "Current Role",
-    text: "Junior Research Fellow working on forensic disk imaging and NTFS analysis.",
+    text: `${profile.currentRole} at ${profile.organization}.`,
   },
   {
     title: "Publications",
@@ -168,7 +168,7 @@ const highlights = [
   },
   {
     title: "Looking For",
-    text: "Research collaborations, PhD opportunities, and advanced technical roles.",
+    text: "Software engineering roles, research collaborations, and advanced technical opportunities.",
   },
 ];
 
@@ -215,10 +215,7 @@ export default function ResumePage() {
               </h2>
 
               <p className="mt-5 max-w-2xl leading-8 text-slate-300">
-                I work at the intersection of digital forensics, systems
-                security, and storage analysis, with research interests in
-                forensic soundness, evidence integrity, and secure auditable
-                systems.
+                {profile.summary}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

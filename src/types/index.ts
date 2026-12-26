@@ -17,6 +17,9 @@ export type Publication = {
   venue: string;
   year: string;
   note?: string;
+  authors?: string;
+  date?: string;
+  certificatePath?: string;
 };
 
 export type TimelineItem = {

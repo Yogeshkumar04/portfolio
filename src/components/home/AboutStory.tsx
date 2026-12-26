@@ -29,8 +29,7 @@ export default function AboutStory() {
               Engineering Focus
             </h3>
             <p className="leading-8 text-slate-300">
-              I also build secure IoT-enabled systems, mobile apps, and practical
-              tools that prioritize reliability and transparency.
+              I also build backend APIs and full-stack platforms with NestJS, Next.js, MongoDB, and SQLite, alongside secure IoT systems and mobile applications.
             </p>
           </div>
         </div>

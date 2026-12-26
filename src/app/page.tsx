@@ -5,6 +5,7 @@ import StorySteps from "@/components/home/StorySteps";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import ResearchStatement from "@/components/home/ResearchStatement";
 import PublicationsPreview from "@/components/home/PublicationsPreview";
+import Timeline from "@/components/home/Timeline";
 import Skills from "@/components/home/Skills";
 import ContactCTA from "@/components/home/ContactCTA";
 
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Hero />
       <AboutStory />
       <StorySteps />
+      <Timeline />
       <FeaturedProjects />
       <ResearchStatement />
       <PublicationsPreview />

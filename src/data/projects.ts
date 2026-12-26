@@ -1,11 +1,83 @@
 import { Project } from "@/types";
 
 export const projects: Project[] = [
+{
+  "title": "Rental Property Management Platform",
+  "slug": "rental-property-management-platform",
+  "period": "Application Project",
+  "role": "Full-Stack Developer",
+  "organization": "Personal Project",
+  "summary": "Full-stack monorepo for property listings and bookings with admin, landlord, and client roles.",
+  "problem": "Property workflows require secure role-based access, ownership checks, and validated booking operations.",
+  "approach": [
+    "Built a Next.js web app and NestJS REST API with MongoDB.",
+    "Implemented server-side RBAC, ownership checks, salted password hashing, and HttpOnly sessions with expiry and logout revocation.",
+    "Validated request DTOs with class-validator and provisioned MongoDB with Docker Compose."
+  ],
+  "stack": [
+    "TypeScript",
+    "NestJS",
+    "Next.js",
+    "MongoDB",
+    "Docker"
+  ],
+  "outcomes": [
+    "Integration-tested authentication and booking flows against an isolated test database."
+  ],
+  "featured": true
+},
+{
+  "title": "NeuroVault — Secure Personal Knowledge Workspace",
+  "slug": "neurovault",
+  "period": "Application Project",
+  "role": "Full-Stack Developer",
+  "organization": "Personal Project",
+  "summary": "Personal knowledge workspace with notes, tags, history, and full-text search.",
+  "problem": "Knowledge management needs reliable search, clear data ownership, and secure sessions.",
+  "approach": [
+    "Designed a repository/service layer over normalized SQLite tables with migrations, indexes, and FTS5.",
+    "Implemented scrypt password hashing, hashed opaque session tokens, per-record ownership checks, and Zod input validation.",
+    "Added HTTP security headers and documented the architecture and API."
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "SQLite",
+    "Zod",
+    "Vitest"
+  ],
+  "outcomes": [
+    "API, data-layer, security, and UI tests with 85% line coverage."
+  ],
+  "featured": true
+},
+{
+  "title": "Raw Disk Image Analyzer",
+  "slug": "raw-disk-image-analyzer",
+  "period": "Systems Project",
+  "role": "Python Developer",
+  "organization": "Personal Project",
+  "summary": "Object-oriented Python package for inspecting raw disk images with a PyQt5 interface.",
+  "problem": "Disk image inspection needs reusable partition parsing and a practical desktop interface.",
+  "approach": [
+    "Parsed MBR/GPT partition tables.",
+    "Implemented filesystem detection and a PyQt5 GUI."
+  ],
+  "stack": [
+    "Python",
+    "PyQt5",
+    "Dataclasses",
+    "MBR/GPT"
+  ],
+  "outcomes": [
+    "Modular raw-image inspection workflow."
+  ]
+},
   {
     title: "Forensic Disk Imaging and NTFS File System Analysis",
     slug: "forensic-disk-imaging-ntfs-analysis",
-    period: "2025–Present",
-    role: "Junior Research Fellow",
+    period: "Oct 2025–Present",
+    role: "Software Developer (Senior Research Fellow)",
     organization: "NIT Raipur",
     summary:
       "Research and development of a forensic-grade acquisition and analysis tool for Windows-based storage devices.",
@@ -17,19 +89,21 @@ export const projects: Project[] = [
       "Parsed NTFS structures including Boot Sector, $MFT, $Bitmap, runlists, and timestamps.",
       "Added deleted artifact recovery and metadata reconstruction.",
       "Maintained chain-of-custody logging and validation workflows.",
+      "Built MBR/GPT parsers and structural filesystem classification using 37 features.",
     ],
-    stack: ["Python", "PyQt", "NTFS", "Hashing", "Disk Imaging"],
+    stack: ["Python", "PyQt", "NTFS", "MBR/GPT", "scikit-learn", "Hashing", "Disk Imaging"],
     outcomes: [
       "Supported forensic soundness and repeatability.",
       "Enabled storage-level post-incident analysis and artifact recovery.",
+      "Filesystem classifier achieved 97.14% accuracy on 280 images and 96.88% leave-one-device-out accuracy across 5 USB devices.",
     ],
     featured: true,
   },
   {
     title: "Secure and Auditable IoT Payment System",
     slug: "secure-auditable-iot-payment-system",
-    period: "2023–2025",
-    role: "Project Engineer",
+    period: "Oct 2023–Oct 2025",
+    role: "Project Assistant / Project Engineer",
     organization: "IIT Bhilai Innovation and Technology Foundation",
     summary:
       "Designed a secure IoT-enabled framework for transparent wage payment and work monitoring.",
@@ -43,14 +117,14 @@ export const projects: Project[] = [
     stack: ["Python", "Flask", "OpenCV", "LoRaWAN", "NFC"],
     outcomes: [
       "Paper presented at ICSCA-2025.",
-      "Received Best Paper Award.",
+      "Received Best Paper Award at ICSCA 2025.",
     ],
     featured: true,
   },
   {
     title: "Solar-Powered IoT Payment Solution",
     slug: "solar-powered-iot-payment-solution",
-    period: "2023–2025",
+    period: "Oct 2023–Oct 2025",
     role: "IoT Research Project",
     organization: "IIT Bhilai",
     summary:

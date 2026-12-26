@@ -3,7 +3,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
@@ -67,13 +66,13 @@ export default function Hero() {
           className="max-w-3xl"
         >
           <p className="mb-5 text-sm uppercase tracking-[0.32em] text-cyan-400">
-            Researcher • Systems Security • Digital Forensics
+            Software Engineer • Backend • Digital Forensics
           </p>
 
           <h1 className="text-5xl font-bold leading-[0.92] text-white md:text-7xl lg:text-[5.2rem]">
             Building trustworthy
             <br />
-            forensic systems
+            software & systems
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 md:text-xl">

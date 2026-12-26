@@ -8,7 +8,7 @@ import CursorGlow from "@/components/ui/CursorGlow";
 export const metadata: Metadata = {
   title: "Portfolio | Yogesh Kumar Bandhe",
   description:
-    "Digital Forensics Researcher & Systems Security Engineer portfolio.",
+    "Yogesh Kumar Bandhe — software engineer building backend services, full-stack applications, and forensic systems. Senior Research Fellow at NIT Raipur.",
 };
 
 export default function RootLayout({

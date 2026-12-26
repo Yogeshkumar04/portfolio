@@ -6,7 +6,7 @@ import { publications } from "@/data/publications";
 const highlights = [
   "IEEE conference publications",
   "Author-presented work",
-  "Best Paper Award recognition",
+  "2 Best Paper Awards",
   "Research focused on secure systems and applied IoT",
 ];
 
@@ -72,7 +72,7 @@ export default function PublicationsPage() {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <h2 className="text-2xl font-semibold text-white md:text-3xl">
-            Conference Papers
+            Conference Papers & Presentations
           </h2>
         </motion.div>
 
@@ -113,6 +113,14 @@ export default function PublicationsPage() {
                   <p className="mt-3 text-slate-400">
                     {paper.venue} • {paper.year}
                   </p>
+
+                  {paper.authors && <p className="mt-3 text-sm leading-7 text-slate-400">Authors: {paper.authors}</p>}
+                  {paper.date && <p className="mt-2 text-sm text-slate-400">{paper.date}</p>}
+                  {paper.certificatePath && (
+                    <a href={paper.certificatePath} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full border border-cyan-400/20 px-4 py-2 text-sm text-cyan-300 hover:bg-cyan-400/10" aria-label={`View certificate for ${paper.title}`}>
+                      View certificate ↗
+                    </a>
+                  )}
 
                   {paper.note ? (
                     <div className="mt-5">

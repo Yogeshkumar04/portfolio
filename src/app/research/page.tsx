@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { profile } from "@/data/profile";
 import { publications } from "@/data/publications";
 
 const researchAreas = [
@@ -15,8 +16,9 @@ const researchAreas = [
 const achievements = [
   "Best Paper Award — ICSCA 2025",
   "Best Paper Award — IATMSI 2025",
-  "GATE 2025 Qualified (CS & IT)",
-  "Top 0.1% — PrepSAT Hackathon",
+  "GATE 2026 Qualified (CSE & DA); GATE 2025 Qualified (CS)",
+  "1 published patent",
+  "PrepSAT Hackathon — rank 65 of 90,678 (top 0.1%)",
 ];
 
 export default function ResearchPage() {
@@ -115,7 +117,7 @@ export default function ResearchPage() {
               </h3>
 
               <p className="mt-2 text-slate-400">
-                Junior Research Fellow — NIT Raipur
+                {profile.currentRole} — NIT Raipur
               </p>
 
               <p className="mt-6 leading-8 text-slate-300">
@@ -138,6 +140,7 @@ export default function ResearchPage() {
                 <li>• Parsing NTFS structures: $MFT, $Bitmap, runlists</li>
                 <li>• Deleted file recovery and metadata reconstruction</li>
                 <li>• Chain-of-custody logging for forensic soundness</li>
+                <li>• Structural identification of FAT32, exFAT, NTFS, and EXT4 using machine learning</li>
               </ul>
             </div>
           </div>
@@ -185,6 +188,14 @@ export default function ResearchPage() {
               <p className="mt-2 text-slate-400">
                 {paper.venue} • {paper.year}
               </p>
+
+              {paper.authors && <p className="mt-3 text-sm leading-7 text-slate-400">Authors: {paper.authors}</p>}
+              {paper.date && <p className="mt-2 text-sm text-slate-400">{paper.date}</p>}
+              {paper.certificatePath && (
+                <a href={paper.certificatePath} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full border border-cyan-400/20 px-4 py-2 text-sm text-cyan-300 hover:bg-cyan-400/10" aria-label={`View certificate for ${paper.title}`}>
+                  View certificate ↗
+                </a>
+              )}
 
               {paper.note && (
                 <p className="mt-3 inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-sm text-cyan-300">
