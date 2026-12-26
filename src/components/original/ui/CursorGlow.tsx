@@ -49,9 +49,7 @@ export default function CursorGlow() {
     };
   }, [mouseX, mouseY]);
 
-  const glowOpacity = useTransform(
-    () => (isDesktop && isVisible ? 1 : 0)
-  );
+  const glowOpacity = useTransform(() => (isDesktop && isVisible ? 1 : 0));
 
   if (!isDesktop) return null;
 

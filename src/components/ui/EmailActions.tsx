@@ -18,7 +18,7 @@ export default function EmailActions({ children }: { children?: ReactNode }) {
     }
   }
   return (
-    <div>
+    <div className="email-actions">
       <div className="flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${profile.email}`}
@@ -40,14 +40,14 @@ export default function EmailActions({ children }: { children?: ReactNode }) {
         </button>
         {children}
       </div>
-      <p className="mt-4 break-all text-sm text-slate-400">
-        <a href={`mailto:${profile.email}`} className="hover:text-cyan-300">
+      <p className="email-address">
+        <a href={`mailto:${profile.email}`} className="text-link">
           {profile.email}
         </a>
       </p>
       <p
         role="status"
-        className="mt-2 text-sm leading-6 text-cyan-300 empty:hidden"
+        className="mt-2 text-sm leading-6 text-accent empty:hidden"
       >
         {copied
           ? "Email address copied."
@@ -62,7 +62,7 @@ export default function EmailActions({ children }: { children?: ReactNode }) {
           readOnly
           value={profile.email}
           onFocus={(event) => event.currentTarget.select()}
-          className="mt-3 w-full max-w-sm rounded-xl border border-white/20 bg-[#0b1c2b] p-3 text-base text-white"
+          className="mt-3 w-full max-w-sm border border-border bg-surface p-3 text-base text-foreground"
         />
       )}
     </div>

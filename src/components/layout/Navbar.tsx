@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import ThemeSelector from "@/components/theme/ThemeSelector";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -29,60 +30,56 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onEscape);
   }, [isOpen]);
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07111a]/90 backdrop-blur-xl">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-5 px-6"
-      >
-        <Link
-          href="/"
-          onClick={() => setIsOpen(false)}
-          className="shrink-0 text-lg font-bold tracking-tight text-white sm:text-xl"
-        >
-          Yogesh Bandhe<span className="text-cyan-300">.</span>
+    <header className="site-header">
+      <nav aria-label="Main navigation" className="site-container nav-inner">
+        <Link href="/" onClick={() => setIsOpen(false)} className="brand">
+          Yogesh Bandhe<span>.</span>
         </Link>
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="desktop-nav">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-cyan-300 ${pathname === link.href ? "text-cyan-300" : "text-slate-300"}`}
+              className="nav-link"
             >
               {link.label}
             </Link>
           ))}
         </div>
-        <button
-          ref={menuButton}
-          type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen(!isOpen)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-white lg:hidden"
-        >
-          {isOpen ? (
-            <X size={22} aria-hidden="true" />
-          ) : (
-            <Menu size={22} aria-hidden="true" />
-          )}
-        </button>
+        <div className="nav-controls">
+          <ThemeSelector />
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen(!isOpen)}
+            className="icon-button mobile-toggle"
+          >
+            {isOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </nav>
       {isOpen && (
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-[#07111a] px-6 py-3 lg:hidden"
+          className="mobile-nav site-container"
         >
-          <div className="mx-auto flex max-w-6xl flex-col">
+          <div className="mobile-links">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className={`rounded-xl px-3 py-3 text-sm font-medium hover:bg-white/5 ${pathname === link.href ? "text-cyan-300" : "text-slate-200"}`}
+                className="nav-link"
               >
                 {link.label}
               </Link>

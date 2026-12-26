@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./original.css";
+import ThemeContent from "@/components/theme/ThemeContent";
+import OriginalFooter from "@/components/original/layout/Footer";
+import OriginalEffects from "@/components/theme/OriginalEffects";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import CursorGlow from "@/components/ui/CursorGlow";
+import localFont from "next/font/local";
+import { themeCSS, themeBootstrap } from "@/lib/themes";
+const sans = localFont({
+  src: "../../public/fonts/geist-variable.woff2",
+  variable: "--font-geist",
+  display: "swap",
+  weight: "100 900",
+});
+const serif = localFont({
+  src: "../../public/fonts/instrument-serif.ttf",
+  variable: "--font-editorial",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: "Portfolio | Yogesh Kumar Bandhe",
@@ -17,18 +33,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-theme="obsidian"
+      className={`dark ${sans.variable} ${serif.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: themeCSS }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <ScrollProgress />
-        <CursorGlow />
+        <OriginalEffects />
         <Navbar />
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
-        <Footer />
+        <ThemeContent original={<OriginalFooter />}>
+          <Footer />
+        </ThemeContent>
       </body>
     </html>
   );

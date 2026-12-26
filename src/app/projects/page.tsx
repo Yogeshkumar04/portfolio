@@ -1,116 +1,57 @@
-"use client";
-
-import { motion } from "motion/react";
-import { profile } from "@/data/profile";
-import ProjectLinks from "@/components/ui/ProjectLinks";
+import ThemeContent from "@/components/theme/ThemeContent";
+import OriginalPage from "@/components/original/pages/projects";
 import { projects } from "@/data/projects";
-
+import PageIntro from "@/components/ui/PageIntro";
+import ProjectLinks from "@/components/ui/ProjectLinks";
+import ProjectDiagram from "@/components/ui/ProjectDiagram";
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
-      {/* HEADER */}
-      <section>
-        <h1 className="text-4xl font-bold text-white md:text-6xl">Projects</h1>
-
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-          A collection of research systems, secure platforms, and engineering
-          projects focused on digital forensics, IoT security, and real-world
-          system design.
-        </p>
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-300"
-        >
-          Browse my GitHub →
-        </a>
-      </section>
-
-      {/* PROJECT LIST */}
-      <section className="mt-16 space-y-12">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.slug}
-            id={project.slug}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: index * 0.05 }}
-            className="scroll-mt-28 rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-10"
-          >
-            {/* TOP INFO */}
-            <p className="text-sm uppercase tracking-[0.25em] text-cyan-400">
-              {project.period}
-            </p>
-
-            <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl">
-              {project.title}
-            </h2>
-
-            <p className="mt-2 text-slate-400">
-              {project.role} • {project.organization}
-            </p>
-
-            {/* SUMMARY */}
-            <p className="mt-6 max-w-3xl leading-8 text-slate-300">
-              {project.summary}
-            </p>
-
-            <div className="mt-6">
-              <ProjectLinks project={project} />
-            </div>
-
-            {/* GRID CONTENT */}
-            <div className="mt-10 grid gap-10 md:grid-cols-2">
-              {/* PROBLEM */}
-              <div>
-                <h3 className="text-lg font-semibold text-white">Problem</h3>
-                <p className="mt-3 leading-8 text-slate-300">
-                  {project.problem}
+    <ThemeContent original={<OriginalPage />}>
+      <main>
+        <PageIntro
+          eyebrow="Engineering / Project index"
+          title="Projects & case studies"
+          description="Backend services, full-stack applications, forensic tools, and embedded systems. Each project follows the problem through implementation to its documented results."
+        />
+        <div className="site-container">
+          {projects.map((p, i) => (
+            <article className="case-study" id={p.slug} key={p.slug}>
+              <header className="case-title">
+                <p className="eyebrow">
+                  {String(i + 1).padStart(2, "0")} / {p.period}
                 </p>
+                <h2>{p.title}</h2>
+              </header>
+              <div className="case-grid">
+                <aside className="case-sidebar">
+                  <p>{p.role}</p>
+                  <p>{p.organization}</p>
+                  <p>{p.stack.join(" / ")}</p>
+                </aside>
+                <div className="case-body">
+                  <p>{p.summary}</p>
+                  <ProjectDiagram project={p} />
+                  <h3>The problem</h3>
+                  <p>{p.problem}</p>
+                  <h3>Implementation</h3>
+                  <ul>
+                    {p.approach.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  <h3>Results & contributions</h3>
+                  <ul>
+                    {p.outcomes.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  <ProjectLinks project={p} />
+                </div>
               </div>
-
-              {/* APPROACH */}
-              <div>
-                <h3 className="text-lg font-semibold text-white">Approach</h3>
-                <ul className="mt-3 space-y-2 text-slate-300">
-                  {project.approach.map((item) => (
-                    <li key={item}>• {item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* STACK */}
-            <div className="mt-10">
-              <h3 className="text-lg font-semibold text-white">Technologies</h3>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* OUTCOMES */}
-            <div className="mt-10">
-              <h3 className="text-lg font-semibold text-white">Outcomes</h3>
-
-              <ul className="mt-3 space-y-2 text-slate-300">
-                {project.outcomes.map((outcome) => (
-                  <li key={outcome}>• {outcome}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        ))}
-      </section>
-    </main>
+            </article>
+          ))}
+        </div>
+      </main>
+    </ThemeContent>
   );
 }

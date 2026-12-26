@@ -1,36 +1,22 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
-
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 py-8">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm text-slate-400">
+    <footer className="site-footer">
+      <div className="site-container footer-inner">
         <p>
           © {new Date().getFullYear()} {profile.name}
+          <br />
+          Software engineering / Digital forensics
         </p>
-        <div className="flex flex-wrap gap-5">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center hover:text-cyan-300"
-          >
+        <div className="footer-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center hover:text-cyan-300"
-          >
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn ↗
           </a>
-          <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center hover:text-cyan-300"
-          >
-            Contact
-          </Link>
+          <Link href="/contact">Contact →</Link>
         </div>
       </div>
     </footer>

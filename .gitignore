@@ -43,3 +43,9 @@ next-env.d.ts
 # Local agent instruction files
 /AGENTS.md
 /CLAUDE.md
+
+# Generated design audits and browser test reports
+/artifacts/theme-audit/
+/playwright-report/
+/test-results/
+/blob-report/
