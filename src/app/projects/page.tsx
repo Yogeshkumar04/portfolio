@@ -1,23 +1,30 @@
 "use client";
 
 import { motion } from "motion/react";
+import { profile } from "@/data/profile";
+import ProjectLinks from "@/components/ui/ProjectLinks";
 import { projects } from "@/data/projects";
 
 export default function ProjectsPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-20">
-      
       {/* HEADER */}
       <section>
-        <h1 className="text-4xl font-bold text-white md:text-6xl">
-          Projects
-        </h1>
+        <h1 className="text-4xl font-bold text-white md:text-6xl">Projects</h1>
 
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
           A collection of research systems, secure platforms, and engineering
           projects focused on digital forensics, IoT security, and real-world
           system design.
         </p>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-300"
+        >
+          Browse my GitHub →
+        </a>
       </section>
 
       {/* PROJECT LIST */}
@@ -25,11 +32,12 @@ export default function ProjectsPage() {
         {projects.map((project, index) => (
           <motion.div
             key={project.slug}
+            id={project.slug}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: index * 0.05 }}
-            className="rounded-[2rem] border border-white/10 bg-white/5 p-10"
+            className="scroll-mt-28 rounded-[2rem] border border-white/10 bg-white/5 p-6 sm:p-10"
           >
             {/* TOP INFO */}
             <p className="text-sm uppercase tracking-[0.25em] text-cyan-400">
@@ -49,9 +57,12 @@ export default function ProjectsPage() {
               {project.summary}
             </p>
 
+            <div className="mt-6">
+              <ProjectLinks project={project} />
+            </div>
+
             {/* GRID CONTENT */}
             <div className="mt-10 grid gap-10 md:grid-cols-2">
-              
               {/* PROBLEM */}
               <div>
                 <h3 className="text-lg font-semibold text-white">Problem</h3>
@@ -73,9 +84,7 @@ export default function ProjectsPage() {
 
             {/* STACK */}
             <div className="mt-10">
-              <h3 className="text-lg font-semibold text-white">
-                Technologies
-              </h3>
+              <h3 className="text-lg font-semibold text-white">Technologies</h3>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (

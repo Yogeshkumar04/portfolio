@@ -1,141 +1,101 @@
-
-
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/data/profile";
-import HeroAmbient from "@/components/home/HeroAmbient";
 
 export default function Hero() {
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(pointer: fine)");
-    const update = () => setIsDesktop(media.matches);
-
-    update();
-    media.addEventListener("change", update);
-
-    const handleMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX / window.innerWidth);
-      mouseY.set(e.clientY / window.innerHeight);
-    };
-
-    window.addEventListener("mousemove", handleMove);
-
-    return () => {
-      media.removeEventListener("change", update);
-      window.removeEventListener("mousemove", handleMove);
-    };
-  }, [mouseX, mouseY]);
-
-  const springX = useSpring(mouseX, {
-    stiffness: 40,
-    damping: 20,
-    mass: 0.7,
-  });
-
-  const springY = useSpring(mouseY, {
-    stiffness: 40,
-    damping: 20,
-    mass: 0.7,
-  });
-
-  const textX = useTransform(springX, [0, 1], [-16, 16]);
-  const textY = useTransform(springY, [0, 1], [-10, 10]);
-
-  const imageX = useTransform(springX, [0, 1], [-22, 22]);
-  const imageY = useTransform(springY, [0, 1], [-14, 14]);
-
   return (
-    <section className="relative mx-auto flex min-h-[calc(100vh-72px)] max-w-7xl items-center overflow-hidden px-6 py-10 md:px-8 md:py-14">
-      <HeroAmbient />
-
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,transparent_0%,rgba(6,17,29,0.08)_48%,rgba(6,17,29,0.28)_100%)]" />
-
-      <div className="relative z-10 grid w-full items-center gap-12 md:grid-cols-[1.08fr_0.92fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-          style={isDesktop ? { x: textX, y: textY } : undefined}
-          className="max-w-3xl"
-        >
-          <p className="mb-5 text-sm uppercase tracking-[0.32em] text-cyan-400">
-            Software Engineer • Backend • Digital Forensics
+    <section className="relative mx-auto max-w-6xl px-6 pb-16 pt-14 md:pb-24 md:pt-20">
+      <div className="grid items-center gap-12 md:grid-cols-[1.35fr_0.85fr] md:gap-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 sm:text-sm">
+            Software engineering · Digital forensics
           </p>
-
-          <h1 className="text-5xl font-bold leading-[0.92] text-white md:text-7xl lg:text-[5.2rem]">
-            Building trustworthy
-            <br />
-            software & systems
+          <h1 className="mt-5 max-w-[13ch] text-5xl font-bold leading-[1.04] tracking-[-0.045em] text-white sm:text-6xl lg:text-7xl">
+            {profile.name}
           </h1>
-
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 md:text-xl">
-            {profile.title}
+          <p className="mt-6 max-w-xl text-xl font-medium leading-8 text-slate-200 sm:text-2xl">
+            Backend & Full-Stack Developer
           </p>
-
-          <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 md:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
             {profile.subtitle}
           </p>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/research"
-              className="rounded-full bg-cyan-400 px-7 py-3 text-sm font-semibold text-slate-950 transition hover:scale-[1.02]"
-            >
-              Explore Research
+          <div className="mt-6 border-l-2 border-cyan-400/50 pl-4 text-sm leading-6">
+            <p className="font-medium text-slate-200">{profile.currentRole}</p>
+            <p className="text-slate-400">{profile.organization}</p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/projects" className="action-button action-primary">
+              View Projects <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-
-            <Link
-              href="/projects"
-              className="rounded-full border border-white/15 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+            <a
+              href={profile.resumePath}
+              download
+              className="action-button action-secondary"
             >
-              View Projects
+              <Download size={16} aria-hidden="true" /> Download Resume
+            </a>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-cyan-300"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-cyan-300"
+            >
+              LinkedIn ↗
+            </a>
+            <Link href="/contact" className="transition hover:text-cyan-300">
+              Let’s connect →
             </Link>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 28 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.15 }}
-          style={isDesktop ? { x: imageX, y: imageY } : undefined}
-          className="flex justify-center md:justify-end md:pr-6"
-        >
-          {/* <div className="relative h-[320px] w-[260px] overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/5 shadow-xl transition duration-500 hover:scale-[1.02] md:h-[420px] md:w-[320px]">
-            <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/10 via-transparent to-black/20" />
+        <figure className="relative mx-auto w-full max-w-[340px] md:justify-self-end">
+          <div
+            className="pointer-events-none absolute -inset-4 rounded-[2.5rem] border border-cyan-400/10"
+            aria-hidden="true"
+          />
+          <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/5">
             <Image
               src="/images/profile/profile_img.jpeg"
-              alt="Yogesh Kumar Bandhe"
-              fill
-              priority
-              sizes="(max-width: 768px) 260px, (max-width: 1200px) 320px, 340px"
-              className="object-cover"
+              alt="Portrait of Yogesh Kumar Bandhe"
+              width={768}
+              height={1344}
+              preload
+              sizes="(max-width: 420px) 82vw, 340px"
+              className="aspect-[4/5] w-full object-cover object-top"
             />
-          </div> */}
-        </motion.div>
+          </div>
+          <figcaption className="mt-5 flex items-start justify-between gap-4 text-sm leading-6">
+            <span className="text-slate-400">
+              Engineering reliable software.
+              <br />
+              Researching trustworthy systems.
+            </span>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-cyan-300">
+              3+ years
+            </span>
+          </figcaption>
+        </figure>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{
-          duration: 1.8,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 0.8,
-        }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:block"
-      >
-        <div className="text-xs uppercase tracking-[0.3em] text-slate-500">
-          Scroll
-        </div>
-      </motion.div>
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-slate-400 md:mt-20">
+        <p>Java · Python · TypeScript</p>
+        <Link
+          href="#selected-work"
+          className="inline-flex items-center gap-2 text-cyan-300"
+        >
+          Explore selected work <ArrowDownRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   );
 }

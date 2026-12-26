@@ -1,78 +1,76 @@
 import { Project } from "@/types";
 
 export const projects: Project[] = [
-{
-  "title": "Rental Property Management Platform",
-  "slug": "rental-property-management-platform",
-  "period": "Application Project",
-  "role": "Full-Stack Developer",
-  "organization": "Personal Project",
-  "summary": "Full-stack monorepo for property listings and bookings with admin, landlord, and client roles.",
-  "problem": "Property workflows require secure role-based access, ownership checks, and validated booking operations.",
-  "approach": [
-    "Built a Next.js web app and NestJS REST API with MongoDB.",
-    "Implemented server-side RBAC, ownership checks, salted password hashing, and HttpOnly sessions with expiry and logout revocation.",
-    "Validated request DTOs with class-validator and provisioned MongoDB with Docker Compose."
-  ],
-  "stack": [
-    "TypeScript",
-    "NestJS",
-    "Next.js",
-    "MongoDB",
-    "Docker"
-  ],
-  "outcomes": [
-    "Integration-tested authentication and booking flows against an isolated test database."
-  ],
-  "featured": true
-},
-{
-  "title": "NeuroVault — Secure Personal Knowledge Workspace",
-  "slug": "neurovault",
-  "period": "Application Project",
-  "role": "Full-Stack Developer",
-  "organization": "Personal Project",
-  "summary": "Personal knowledge workspace with notes, tags, history, and full-text search.",
-  "problem": "Knowledge management needs reliable search, clear data ownership, and secure sessions.",
-  "approach": [
-    "Designed a repository/service layer over normalized SQLite tables with migrations, indexes, and FTS5.",
-    "Implemented scrypt password hashing, hashed opaque session tokens, per-record ownership checks, and Zod input validation.",
-    "Added HTTP security headers and documented the architecture and API."
-  ],
-  "stack": [
-    "Next.js",
-    "TypeScript",
-    "SQLite",
-    "Zod",
-    "Vitest"
-  ],
-  "outcomes": [
-    "API, data-layer, security, and UI tests with 85% line coverage."
-  ],
-  "featured": true
-},
-{
-  "title": "Raw Disk Image Analyzer",
-  "slug": "raw-disk-image-analyzer",
-  "period": "Systems Project",
-  "role": "Python Developer",
-  "organization": "Personal Project",
-  "summary": "Object-oriented Python package for inspecting raw disk images with a PyQt5 interface.",
-  "problem": "Disk image inspection needs reusable partition parsing and a practical desktop interface.",
-  "approach": [
-    "Parsed MBR/GPT partition tables.",
-    "Implemented filesystem detection and a PyQt5 GUI."
-  ],
-  "stack": [
-    "Python",
-    "PyQt5",
-    "Dataclasses",
-    "MBR/GPT"
-  ],
-  "outcomes": [
-    "Modular raw-image inspection workflow."
-  ]
-},
+  {
+    title: "Rental Property Management Platform",
+    slug: "rental-property-management-platform",
+    shortTitle: "Rental Property",
+    repositoryUrl: "https://github.com/Yogeshkumar04/rentalProperty",
+    workflow: ["Next.js", "NestJS", "MongoDB"],
+    period: "Application Project",
+    role: "Full-Stack Developer",
+    organization: "Personal Project",
+    summary:
+      "Full-stack monorepo for property listings and bookings with admin, landlord, and client roles.",
+    problem:
+      "Property workflows require secure role-based access, ownership checks, and validated booking operations.",
+    approach: [
+      "Built a Next.js web app and NestJS REST API with MongoDB.",
+      "Implemented server-side RBAC, ownership checks, salted password hashing, and HttpOnly sessions with expiry and logout revocation.",
+      "Validated request DTOs with class-validator and provisioned MongoDB with Docker Compose.",
+    ],
+    stack: ["TypeScript", "NestJS", "Next.js", "MongoDB", "Docker"],
+    outcomes: [
+      "Integration-tested authentication and booking flows against an isolated test database.",
+    ],
+    featured: true,
+  },
+  {
+    title: "NeuroVault — Secure Personal Knowledge Workspace",
+    slug: "neurovault",
+    shortTitle: "NeuroVault",
+    repositoryUrl: "https://github.com/Yogeshkumar04/NeuroVault",
+    demoUrl: "https://neuro-vault-psi.vercel.app",
+    workflow: ["Next.js", "Services", "SQLite"],
+    period: "Application Project",
+    role: "Full-Stack Developer",
+    organization: "Personal Project",
+    summary:
+      "Personal knowledge workspace with notes, tags, history, and full-text search.",
+    problem:
+      "Knowledge management needs reliable search, clear data ownership, and secure sessions.",
+    approach: [
+      "Designed a repository/service layer over normalized SQLite tables with migrations, indexes, and FTS5.",
+      "Implemented scrypt password hashing, hashed opaque session tokens, per-record ownership checks, and Zod input validation.",
+      "Added HTTP security headers and documented the architecture and API.",
+    ],
+    stack: ["Next.js", "TypeScript", "SQLite", "Zod", "Vitest"],
+    outcomes: [
+      "API, data-layer, security, and UI tests with 85% line coverage.",
+    ],
+    featured: true,
+  },
+  {
+    title: "Raw Disk Image Analyzer",
+    slug: "raw-disk-image-analyzer",
+    shortTitle: "Raw Disk Image Analyzer",
+    repositoryUrl: "https://github.com/Yogeshkumar04/FiftyPaper",
+    workflow: ["Disk image", "MBR / GPT", "File system"],
+    featured: true,
+    period: "Systems Project",
+    role: "Python Developer",
+    organization: "Personal Project",
+    summary:
+      "Object-oriented Python package for inspecting raw disk images with a PyQt5 interface.",
+    problem:
+      "Disk image inspection needs reusable partition parsing and a practical desktop interface.",
+    approach: [
+      "Parsed MBR/GPT partition tables.",
+      "Implemented filesystem detection and a PyQt5 GUI.",
+    ],
+    stack: ["Python", "PyQt5", "Dataclasses", "MBR/GPT"],
+    outcomes: ["Modular raw-image inspection workflow."],
+  },
   {
     title: "Forensic Disk Imaging and NTFS File System Analysis",
     slug: "forensic-disk-imaging-ntfs-analysis",
@@ -91,13 +89,21 @@ export const projects: Project[] = [
       "Maintained chain-of-custody logging and validation workflows.",
       "Built MBR/GPT parsers and structural filesystem classification using 37 features.",
     ],
-    stack: ["Python", "PyQt", "NTFS", "MBR/GPT", "scikit-learn", "Hashing", "Disk Imaging"],
+    stack: [
+      "Python",
+      "PyQt",
+      "NTFS",
+      "MBR/GPT",
+      "scikit-learn",
+      "Hashing",
+      "Disk Imaging",
+    ],
     outcomes: [
       "Supported forensic soundness and repeatability.",
       "Enabled storage-level post-incident analysis and artifact recovery.",
       "Filesystem classifier achieved 97.14% accuracy on 280 images and 96.88% leave-one-device-out accuracy across 5 USB devices.",
     ],
-    featured: true,
+    featured: false,
   },
   {
     title: "Secure and Auditable IoT Payment System",
@@ -119,7 +125,7 @@ export const projects: Project[] = [
       "Paper presented at ICSCA-2025.",
       "Received Best Paper Award at ICSCA 2025.",
     ],
-    featured: true,
+    featured: false,
   },
   {
     title: "Solar-Powered IoT Payment Solution",
@@ -141,7 +147,7 @@ export const projects: Project[] = [
       "Improved reliability in low-resource settings.",
       "Strengthened fault-tolerant transaction workflows.",
     ],
-    featured: true,
+    featured: false,
   },
   {
     title: "Pokemon Explorer App",
@@ -167,8 +173,7 @@ export const projects: Project[] = [
     period: "Application Project",
     role: "Android Developer",
     organization: "Personal Project",
-    summary:
-      "Secure synchronized note-taking app with real-time data support.",
+    summary: "Secure synchronized note-taking app with real-time data support.",
     problem:
       "Users need synchronized note access with a secure and smooth experience.",
     approach: [

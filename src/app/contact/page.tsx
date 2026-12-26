@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "motion/react";
+import EmailActions from "@/components/ui/EmailActions";
 import { profile } from "@/data/profile";
 
 const contactReasons = [
+  "Backend & full-stack roles",
   "Research collaboration",
   "PhD opportunities",
   "Digital forensics discussions",
@@ -27,9 +29,9 @@ export default function ContactPage() {
         </h1>
 
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-          I’m open to research collaborations, PhD opportunities, technical
-          discussions, and engineering work related to digital forensics,
-          systems security, storage analysis, and trustworthy system design.
+          I’m open to backend and full-stack engineering roles, research
+          collaborations, and technical discussions about digital forensics and
+          trustworthy systems.
         </p>
       </motion.section>
 
@@ -66,12 +68,7 @@ export default function ContactPage() {
           </p>
 
           <div className="mt-8">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:scale-[1.02]"
-            >
-              Email Me
-            </a>
+            <EmailActions />
           </div>
         </motion.div>
 
@@ -93,7 +90,7 @@ export default function ContactPage() {
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-2 block text-lg font-medium text-white hover:text-cyan-300"
+                className="mt-2 block break-all text-lg font-medium text-white hover:text-cyan-300"
               >
                 {profile.email}
               </a>

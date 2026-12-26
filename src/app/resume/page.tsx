@@ -90,7 +90,7 @@
 //               <span className="font-semibold text-white">Email:</span>{" "}
 //               {profile.email}
 //             </p>
-            
+
 //           </div>
 //         </motion.div>
 
@@ -144,6 +144,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import Timeline from "@/components/home/Timeline";
+import Skills from "@/components/home/Skills";
 import { profile } from "@/data/profile";
 
 const quickFacts = [
@@ -236,8 +238,8 @@ export default function ResumePage() {
               </p>
 
               <p className="mt-4 leading-8 text-slate-300">
-                Open the latest PDF version or download it directly for academic,
-                research, and professional applications.
+                Open the latest PDF version or download it directly for
+                academic, research, and professional applications.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
@@ -264,7 +266,7 @@ export default function ResumePage() {
                   <span className="font-semibold text-white">Email:</span>{" "}
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-cyan-300 hover:underline"
+                    className="break-all text-cyan-300 hover:underline"
                   >
                     {profile.email}
                   </a>
@@ -307,28 +309,8 @@ export default function ResumePage() {
         </motion.div>
       </section>
 
-      <motion.section
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="mt-16 rounded-[2rem] border border-cyan-400/15 bg-cyan-400/5 p-8 md:p-10"
-      >
-        <p className="text-sm uppercase tracking-[0.25em] text-cyan-400">
-          Looking Ahead
-        </p>
-
-        <h2 className="mt-4 text-2xl font-semibold text-white md:text-3xl">
-          Open to research and advanced technical opportunities
-        </h2>
-
-        <p className="mt-6 max-w-4xl leading-8 text-slate-300">
-          I am especially interested in research collaborations, PhD
-          opportunities, and technically challenging roles related to digital
-          forensics, systems security, storage analysis, and trustworthy system
-          design.
-        </p>
-      </motion.section>
+      <Timeline />
+      <Skills />
     </main>
   );
 }

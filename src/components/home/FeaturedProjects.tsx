@@ -1,84 +1,98 @@
-"use client";
-
-import { motion } from "motion/react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import Reveal from "@/components/ui/Reveal";
+import ProjectLinks from "@/components/ui/ProjectLinks";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { ArrowRight } from "lucide-react";
 
 export default function FeaturedProjects() {
-  const featured = projects.filter((project) => project.featured);
-
+  const selected = projects.filter((project) => project.featured).slice(0, 3);
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <Reveal>
-        <SectionTitle
-          eyebrow="Projects"
-          title="Selected work"
-          description="A mix of research, systems engineering, secure IoT, and application development."
-        />
-      </Reveal>
-
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.15 }}
-        variants={{
-          hidden: {},
-          show: {
-            transition: {
-              staggerChildren: 0.15,
-            },
-          },
-        }}
-        className="grid gap-6 md:grid-cols-2"
-      >
-        {featured.map((project) => (
-          <motion.div
+    <section
+      id="selected-work"
+      className="mx-auto max-w-6xl px-6 py-14 md:py-20"
+    >
+      <SectionTitle
+        eyebrow="Selected work"
+        title="Software built around real problems"
+        description="Two full-stack platforms and a systems tool. Explore the implementation, source code, and verified outcomes."
+      />
+      <div className="grid gap-6 lg:grid-cols-3">
+        {selected.map((project, index) => (
+          <article
             key={project.slug}
-            variants={{
-              hidden: { opacity: 0, y: 30 },
-              show: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="h-full rounded-3xl border border-white/10 bg-white/5 p-8"
+            className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] transition-colors hover:border-cyan-400/25"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-cyan-400">
-              {project.period}
-            </p>
-
-            <h3 className="mt-3 text-2xl font-semibold text-white">
-              {project.title}
-            </h3>
-
-            <p className="mt-2 text-slate-400">
-              {project.role} • {project.organization}
-            </p>
-
-            <p className="mt-5 leading-8 text-slate-300">{project.summary}</p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.stack.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-200"
+            {project.workflow && (
+              <div className="border-b border-white/10 bg-cyan-400/[0.035] px-5 py-6">
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                  {index === 2 ? "Analysis workflow" : "Architecture overview"}
+                </p>
+                <ol
+                  className="flex items-center justify-between gap-1"
+                  aria-label={`${project.title} overview`}
                 >
-                  {item}
-                </span>
-              ))}
+                  {project.workflow.map((step, stepIndex) => (
+                    <li
+                      key={step}
+                      className="flex min-w-0 flex-1 items-center gap-1"
+                    >
+                      <span className="flex min-h-14 flex-1 items-center justify-center rounded-xl border border-cyan-400/15 bg-[#0b1c2b] px-1 text-center text-xs font-medium text-cyan-200">
+                        {step}
+                      </span>
+                      {stepIndex < project.workflow!.length - 1 && (
+                        <ArrowRight
+                          size={12}
+                          className="shrink-0 text-slate-500"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-cyan-300">
+                {index === 2 ? "Systems engineering" : "Full-stack development"}
+              </p>
+              <h3 className="mt-3 text-2xl font-semibold leading-8 text-white">
+                <Link
+                  href={`/projects#${project.slug}`}
+                  className="hover:text-cyan-200"
+                >
+                  {project.shortTitle || project.title}
+                </Link>
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-slate-400">
+                {project.summary}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.stack.slice(0, 5).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <p className="mb-6 mt-5 border-l-2 border-cyan-400/30 pl-3 text-sm leading-6 text-slate-300">
+                {project.outcomes[0]}
+              </p>
+              <div className="mt-auto border-t border-white/10 pt-4">
+                <ProjectLinks project={project} showDetails />
+              </div>
             </div>
-          </motion.div>
+          </article>
         ))}
-      </motion.div>
-
-      <div className="mt-10">
-        <Link
-          href="/projects"
-          className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
-        >
-          View All Projects
-        </Link>
       </div>
+      <Link
+        href="/projects"
+        className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-300"
+      >
+        View all {projects.length} projects{" "}
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

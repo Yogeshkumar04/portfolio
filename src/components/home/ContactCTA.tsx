@@ -1,38 +1,28 @@
 import Link from "next/link";
-import { profile } from "@/data/profile";
-import Reveal from "@/components/ui/Reveal";
+import EmailActions from "@/components/ui/EmailActions";
 
 export default function ContactCTA() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <Reveal>
-        <div className="rounded-[2rem] border border-cyan-400/20 bg-cyan-400/10 p-10">
-          <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">
-            Contact
-          </p>
-          <h2 className="mt-3 text-3xl font-bold text-white md:text-5xl">
-            Let’s connect for research, collaboration, or engineering work
-          </h2>
-          <p className="mt-5 max-w-2xl leading-8 text-slate-200">
-            I’m interested in digital forensics, systems security, storage analysis,
-            secure systems, and research-driven engineering opportunities.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={`mailto:${profile.email}`}
-              className="rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950"
-            >
-              Email Me
-            </a>
-            <Link
-              href="/contact"
-              className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white"
-            >
-              Contact Page
+    <section className="mx-auto max-w-6xl px-6 pb-20 pt-14">
+      <div className="rounded-[2rem] border border-cyan-400/20 bg-cyan-400/[0.06] p-6 sm:p-10 md:p-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+          Let’s connect
+        </p>
+        <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight text-white md:text-4xl">
+          Have a role or a project in mind?
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300">
+          I’m interested in backend and full-stack engineering roles, research
+          collaborations, and opportunities to build reliable software.
+        </p>
+        <div className="mt-7">
+          <EmailActions>
+            <Link href="/contact" className="action-button action-secondary">
+              Contact details →
             </Link>
-          </div>
+          </EmailActions>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

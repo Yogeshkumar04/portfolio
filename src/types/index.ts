@@ -10,6 +10,10 @@ export type Project = {
   stack: string[];
   outcomes: string[];
   featured?: boolean;
+  shortTitle?: string;
+  repositoryUrl?: string;
+  demoUrl?: string;
+  workflow?: string[];
 };
 
 export type Publication = {
