@@ -32,15 +32,15 @@ test("six supported themes including the original dark appearance", () => {
 });
 test("legacy, invalid and unavailable preferences normalize safely", () => {
   for (const [input, want] of [
-    [null, "obsidian"],
-    [{}, "obsidian"],
-    ["system", "obsidian"],
+    [null, "original"],
+    [{}, "original"],
+    ["system", "original"],
     ["dark", "obsidian"],
     ["light", "porcelain"],
     ['"editorial"', "editorial"],
     ["FOREST", "emerald"],
     ["navy", "midnight"],
-    ["unknown", "obsidian"],
+    ["unknown", "original"],
     ["original", "original"],
   ])
     assert.equal(normalizeTheme(input), want);
@@ -60,6 +60,7 @@ test("text and functional UI contrast across every surface", () => {
 });
 test("prepaint bootstrap matches normalization, preserves font classes and tolerates blocked storage", () => {
   for (const v of [
+    null,
     "original",
     "light",
     "midnight",

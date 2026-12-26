@@ -55,7 +55,7 @@ const fs = require("fs");
   });
   let d = await denied.newPage();
   await d.goto("http://127.0.0.1:3000");
-  await expect(d.locator("html")).toHaveAttribute("data-theme", "obsidian");
+  await expect(d.locator("html")).toHaveAttribute("data-theme", "original");
   await d.getByRole("button", { name: "Choose theme" }).click();
   await d.getByRole("menuitemradio", { name: "Editorial" }).click();
   await expect(d.locator("html")).toHaveAttribute("data-theme", "editorial");

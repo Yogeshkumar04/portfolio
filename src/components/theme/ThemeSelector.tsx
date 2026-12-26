@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Palette, Check } from "lucide-react";
-import { themes, normalizeTheme, type ThemeId } from "@/lib/themes";
+import {
+  themes,
+  normalizeTheme,
+  DEFAULT_THEME,
+  type ThemeId,
+} from "@/lib/themes";
 function apply(id: ThemeId) {
   const root = document.documentElement;
   root.dataset.theme = id;
@@ -23,7 +28,7 @@ export default function ThemeSelector() {
   const theme = useSyncExternalStore(
     subscribe,
     () => normalizeTheme(document.documentElement.dataset.theme),
-    () => "obsidian" as ThemeId,
+    () => DEFAULT_THEME,
   );
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);

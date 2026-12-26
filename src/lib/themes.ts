@@ -97,18 +97,19 @@ export const themes = [
   },
 ] as const;
 export type ThemeId = (typeof themes)[number]["id"];
+export const DEFAULT_THEME: ThemeId = "original";
 export function normalizeTheme(value: unknown): ThemeId {
-  if (typeof value !== "string") return "obsidian";
+  if (typeof value !== "string") return DEFAULT_THEME;
   const key = value.replace(/^"|"$/g, "").toLowerCase();
   const legacy: Record<string, ThemeId> = {
     dark: "obsidian",
     light: "porcelain",
-    system: "obsidian",
+    system: DEFAULT_THEME,
     navy: "midnight",
     forest: "emerald",
     paper: "editorial",
   };
-  return themes.find((t) => t.id === key)?.id ?? legacy[key] ?? "obsidian";
+  return themes.find((t) => t.id === key)?.id ?? legacy[key] ?? DEFAULT_THEME;
 }
 const keys = [
   "background",
@@ -124,7 +125,7 @@ const keys = [
 export const themeCSS = themes
   .map(
     (t) =>
-      `${t.id === "obsidian" ? ":root," : ""}[data-theme="${t.id}"]{${keys.map((k, i) => `--${k}:${t.colors[i]}`).join(";")};color-scheme:${t.dark ? "dark" : "light"};--input-border:${t.dark ? "#82938B" : "#77786F"};--success:${t.dark ? "#B5D6BF" : "#285C3D"};--warning:${t.dark ? "#E3C58B" : "#76501C"};--error:${t.dark ? "#F3AAAA" : "#A02C2C"};--display-font:${t.id === "editorial" ? "var(--font-editorial)" : "var(--font-geist)"};--display-weight:${t.id === "editorial" ? 400 : t.id === "porcelain" ? 500 : 600};--radius:${t.id === "original" ? "16px" : t.id === "porcelain" ? "6px" : t.id === "midnight" ? "4px" : "1px"};--section-space:${t.id === "porcelain" ? "112px" : t.id === "editorial" ? "100px" : "88px"}}`,
+      `${t.id === DEFAULT_THEME ? ":root:not([data-theme])," : ""}[data-theme="${t.id}"]{${keys.map((k, i) => `--${k}:${t.colors[i]}`).join(";")};color-scheme:${t.dark ? "dark" : "light"};--input-border:${t.dark ? "#82938B" : "#77786F"};--success:${t.dark ? "#B5D6BF" : "#285C3D"};--warning:${t.dark ? "#E3C58B" : "#76501C"};--error:${t.dark ? "#F3AAAA" : "#A02C2C"};--display-font:${t.id === "editorial" ? "var(--font-editorial)" : "var(--font-geist)"};--display-weight:${t.id === "editorial" ? 400 : t.id === "porcelain" ? 500 : 600};--radius:${t.id === "original" ? "16px" : t.id === "porcelain" ? "6px" : t.id === "midnight" ? "4px" : "1px"};--section-space:${t.id === "porcelain" ? "112px" : t.id === "editorial" ? "100px" : "88px"}}`,
   )
   .join("\n");
-export const themeBootstrap = `(()=>{try{const themes=${JSON.stringify(themes.map((t) => ({ id: t.id, dark: t.dark })))};const legacy={dark:'obsidian',light:'porcelain',system:'obsidian',navy:'midnight',forest:'emerald',paper:'editorial'};let v=localStorage.getItem('portfolio-theme')||localStorage.getItem('theme')||'obsidian';v=v.replace(/^"|"$/g,'').toLowerCase();const t=themes.find(t=>t.id===v)||themes.find(t=>t.id===legacy[v])||themes[0];document.documentElement.dataset.theme=t.id;document.documentElement.classList.toggle('dark',t.dark);localStorage.setItem('portfolio-theme',t.id)}catch{}})()`;
+export const themeBootstrap = `(()=>{try{const themes=${JSON.stringify(themes.map((t) => ({ id: t.id, dark: t.dark })))};const legacy={dark:'obsidian',light:'porcelain',system:'original',navy:'midnight',forest:'emerald',paper:'editorial'};let v=localStorage.getItem('portfolio-theme')||localStorage.getItem('theme')||'${DEFAULT_THEME}';v=v.replace(/^"|"$/g,'').toLowerCase();const t=themes.find(t=>t.id===v)||themes.find(t=>t.id===legacy[v])||themes.find(t=>t.id==='${DEFAULT_THEME}');document.documentElement.dataset.theme=t.id;document.documentElement.classList.toggle('dark',t.dark);localStorage.setItem('portfolio-theme',t.id)}catch{}})()`;

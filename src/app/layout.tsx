@@ -7,7 +7,7 @@ import OriginalEffects from "@/components/theme/OriginalEffects";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import localFont from "next/font/local";
-import { themeCSS, themeBootstrap } from "@/lib/themes";
+import { themeCSS, themeBootstrap, DEFAULT_THEME } from "@/lib/themes";
 const sans = localFont({
   src: "../../public/fonts/geist-variable.woff2",
   variable: "--font-geist",
@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="obsidian"
+      data-theme={DEFAULT_THEME}
       className={`dark ${sans.variable} ${serif.variable}`}
       suppressHydrationWarning
     >

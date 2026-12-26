@@ -70,3 +70,9 @@ Follow-up verification for Original: production build, lint, TypeScript and all 
 ## Complete original restoration follow-up
 
 The appearance-only Original audit is superseded by the restored historical components. The recovered source is commit `95b39d6`; all six historical pages and their active effects are available through the same Original option. The production build, lint, type checking and four unit tests passed. Browser evidence is in `restored-original-results.json`; screenshots are prefixed `restored-original-`. The restoration check covers 30 layouts, 12 axe scans, cursor/scroll-effect presence, removal of original markup/effects in all five modern themes, reload persistence, and unique/working section anchors. The former Lighthouse scores describe the earlier five-theme build and are not reasserted for this restored-content build.
+
+## Default preference update
+
+Original is now the server, prepaint and selector default for visitors without a valid saved preference. Explicit saved themes remain respected. Missing, invalid and legacy System preferences fall back to Original; explicit legacy Dark still maps to Obsidian. Earlier audit results above describe their respective historical builds.
+
+Default-theme verification: lint, type checking and four unit tests pass; a focused Chromium check verified every palette and the Original fallback. The root fallback is restricted to documents without `data-theme` so it cannot override an explicit palette. Production build was rerun after this correction.

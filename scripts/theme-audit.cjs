@@ -6,7 +6,14 @@ const fs = require("node:fs");
 const base = process.env.AUDIT_URL || "http://127.0.0.1:3000";
 const out = "artifacts/theme-audit";
 fs.mkdirSync(`${out}/after`, { recursive: true });
-const themes = ["obsidian", "porcelain", "midnight", "emerald", "editorial", "original"],
+const themes = [
+    "obsidian",
+    "porcelain",
+    "midnight",
+    "emerald",
+    "editorial",
+    "original",
+  ],
   routes = [
     "/",
     "/projects",
@@ -93,13 +100,13 @@ let results = [],
   const c = await b.newContext({ viewport: { width: 390, height: 844 } });
   const p = await c.newPage();
   await p.goto(base);
-  await expect(p.locator("html")).toHaveAttribute("data-theme", "obsidian");
+  await expect(p.locator("html")).toHaveAttribute("data-theme", "original");
   let trigger = p.getByRole("button", { name: "Choose theme", exact: true });
   await trigger.focus();
   await p.keyboard.press("Enter");
   await expect(p.getByRole("menuitemradio")).toHaveCount(6);
   await expect(
-    p.getByRole("menuitemradio", { name: "Obsidian" }),
+    p.getByRole("menuitemradio", { name: "Original" }),
   ).toBeFocused();
   await p.keyboard.press("End");
   await expect(
@@ -203,8 +210,8 @@ let results = [],
   const nojs = await b.newContext({ javaScriptEnabled: false });
   let np = await nojs.newPage();
   await np.goto(base);
-  await expect(np.locator("html")).toHaveAttribute("data-theme", "obsidian");
-  await expect(np.locator("h1")).toHaveText("Yogesh Kumar Bandhe");
+  await expect(np.locator("html")).toHaveAttribute("data-theme", "original");
+  await expect(np.locator("h1:visible")).toHaveText("Yogesh Kumar Bandhe");
   checks.push("server-rendered content and default theme without JavaScript");
   await nojs.close();
   fs.writeFileSync(

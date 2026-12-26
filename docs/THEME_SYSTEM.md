@@ -23,3 +23,7 @@ The owner clarified that Original must restore the complete former website, not 
 `ThemeContent` composes modern and original server content. Client branches retain only the active presentation after hydration. CSS hides the inactive branch before hydration, preserving the correct initial presentation. Modern styles use a CSS scope boundary at `.original-layout`; the archived stylesheet is explicitly scoped to Original. This prevents modern display typography, paragraph resets, layout grids and portrait sizing from altering the historical Tailwind markup. Only the active presentation retains section IDs after hydration, and Original restores direct fragment navigation on mount.
 
 Original's effects load conditionally and unmount when switching to any of the other five themes. Navigation retains one shared appearance selector and adopts the original width/type/active-link treatment in Original. The palette control is the intentional addition to the former navigation.
+
+## Default preference update
+
+Original is now the server, prepaint and selector default for visitors without a valid saved preference. Explicit saved themes remain respected. Missing, invalid and legacy System preferences fall back to Original; explicit legacy Dark still maps to Obsidian. Earlier audit results above describe their respective historical builds.
